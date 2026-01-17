@@ -1,0 +1,52 @@
+﻿@import url("reset.css");
+@import url("fonts.css");
+
+html,body {
+    height: 100%;
+    width: 100vw;
+}
+body {
+    font-family: "Murecho", sans-serif;
+    background: conic-gradient(
+            in hsl longer hue,
+            red 0 100%
+    );
+    overflow: hidden;
+}
+
+.figure{
+    position: absolute;
+    width: 10vw;
+    height: 10vw;
+    background-color: white;
+    cursor: grab;
+    mix-blend-mode: difference;
+}
+.figure:active{
+    cursor: grabbing;
+}
+
+.round{
+    position: absolute;
+    width: 10vw;
+    height: 10vw;
+    background-color: white;
+    cursor: grab;
+    mix-blend-mode: difference;
+    border-radius: 50%;
+}
+.round:active{
+    cursor: grabbing;
+}
+
+img{
+    position: absolute;
+    height: 75vh;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+#button{
+    width: 100vw;
+    bottom: 10vh;
+}
