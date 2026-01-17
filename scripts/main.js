@@ -59,7 +59,6 @@ function createFigure(parent = document.body) {
 }
 
 function checkZone(box, left, right, top, down = document.body.clientHeight) {
-    const audio = new Audio('../audio/goida.mp3');
     let isInZone = false;
 
     box.addEventListener('mousemove', e => {
@@ -70,9 +69,8 @@ function checkZone(box, left, right, top, down = document.body.clientHeight) {
             rect.top    > top   &&
             rect.top < down;
         if (nowInZone && !isInZone) {
-            audio.currentTime = 0;
-            audio.play();
             isInZone = true;
+            playSound()
             createFigure();
         }
         if (!nowInZone) {isInZone = false;}
@@ -112,6 +110,12 @@ function moveInViewport(e, speed = 2) {
     }
 
     requestAnimationFrame(tick);
+}
+
+function playSound(){
+    const sound = new Audio('./audio/goida.mp3');
+    sound.currentTime = 0;
+    sound.play().then(() => {});
 }
 
 document.addEventListener('DOMContentLoaded', () => {
